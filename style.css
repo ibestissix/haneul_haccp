@@ -1,0 +1,79 @@
+/* 기본 설정: 패딩이 폭에 포함되도록 한다 */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+  background: #f4f5f7;
+  color: #222;
+  line-height: 1.5;
+}
+
+main { max-width: 900px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 10px; }
+.note { margin: 0 0 16px; color: #666; font-size: 13px; }
+
+section {
+  background: #fff;
+  border: 1px solid #dde0e5;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+/* 한계기준 */
+.limits ul { margin: 0; padding-left: 20px; }
+
+/* 입력 폼: 휴대폰은 한 줄에 하나, 넓은 화면은 두 칸 */
+form { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 600px) {
+  form { grid-template-columns: 1fr 1fr; }
+  .field.wide, .message, form button { grid-column: 1 / -1; }
+}
+
+.field { display: flex; flex-direction: column; min-width: 0; }
+label { font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  font: inherit;
+  border: 1px solid #b8bdc6;
+  border-radius: 6px;
+  background: #fff;
+}
+textarea { resize: vertical; }
+
+button {
+  padding: 12px;
+  font: inherit;
+  font-weight: bold;
+  color: #fff;
+  background: #2f6fed;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { background: #2559c4; }
+
+.message { margin: 0; color: #c62828; font-size: 14px; min-height: 1.5em; }
+
+/* 목록 표 */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px; border-bottom: 1px solid #e3e5e9; text-align: left; overflow-wrap: anywhere; }
+th { background: #eef0f4; }
+.empty { margin: 8px 0 0; color: #777; font-size: 14px; }
+
+/* 부적합 줄은 빨간색 */
+tr.bad td { background: #fdecea; color: #b71c1c; font-weight: bold; }
+
+/* 좁은 화면: 표의 한 줄을 카드처럼 쌓아서 가로로 밀리지 않게 한다 */
+@media (max-width: 599px) {
+  table, tbody, tr, td { display: block; width: 100%; }
+  thead { display: none; }
+  tr { border: 1px solid #dde0e5; border-radius: 6px; margin-bottom: 10px; overflow: hidden; }
+  td { display: flex; gap: 8px; border-bottom: 1px solid #eee; }
+  td::before { content: attr(data-label); flex: 0 0 76px; font-weight: bold; color: #555; }
+  tr.bad td::before { color: #b71c1c; }
+}

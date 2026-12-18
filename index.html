@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>유탕 공정 점검 기록</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>유탕 공정 점검 기록</h1>
+    <p class="note">가상 실습용 화면입니다. 실제 기록은 회사 양식에 적습니다.</p>
+
+    <!-- 한계기준 안내 -->
+    <section class="limits" aria-label="한계기준">
+      <h2>한계기준</h2>
+      <ul>
+        <li>유탕 온도 <strong>170.0 ~ 180.0 °C</strong></li>
+        <li>유탕 시간 <strong>40 ~ 60 초</strong></li>
+      </ul>
+    </section>
+
+    <!-- 점검 입력 폼 -->
+    <section aria-label="점검 입력">
+      <h2>점검 입력</h2>
+      <form id="record-form" novalidate>
+        <div class="field">
+          <label for="date">점검일</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="field">
+          <label for="time">점검 시각</label>
+          <input type="time" id="time" required>
+        </div>
+        <div class="field">
+          <label for="fryer">호기</label>
+          <select id="fryer" required>
+            <option value="">선택</option>
+            <option>1호기</option>
+            <option>2호기</option>
+            <option>3호기</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="item">품목</label>
+          <select id="item" required>
+            <option value="">선택</option>
+            <option>김부각</option>
+            <option>다시마부각</option>
+            <option>고추부각</option>
+            <option>연근부각</option>
+            <option>우엉부각</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="temp">유탕 온도 (°C)</label>
+          <input type="number" id="temp" step="0.1" inputmode="decimal" placeholder="예: 175.0" required>
+        </div>
+        <div class="field">
+          <label for="sec">유탕 시간 (초)</label>
+          <input type="number" id="sec" step="1" min="0" inputmode="numeric" placeholder="예: 50" required>
+        </div>
+        <div class="field">
+          <label for="shift">근무조</label>
+          <select id="shift" required>
+            <option value="">선택</option>
+            <option>주간</option>
+            <option>야간</option>
+          </select>
+        </div>
+        <div class="field wide">
+          <label for="action">조치 내용 (부적합이면 필수, 200자까지)</label>
+          <textarea id="action" maxlength="200" rows="3"></textarea>
+        </div>
+        <p id="message" class="message" role="alert"></p>
+        <button type="submit">기록 등록</button>
+      </form>
+    </section>
+
+    <!-- 목록 표 -->
+    <section aria-label="점검 목록">
+      <h2>점검 목록</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>점검일</th><th>시각</th><th>호기</th><th>품목</th>
+            <th>온도(°C)</th><th>시간(초)</th><th>근무조</th><th>판정</th><th>조치 내용</th>
+          </tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+      <p id="empty" class="empty">아직 등록된 기록이 없습니다.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
