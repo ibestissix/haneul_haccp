@@ -27,8 +27,32 @@ function judge(temp, sec) {
   return tempOk && secOk ? "적합" : "부적합";
 }
 
+// 등록된 기록을 모아 두는 목록 (요약 계산에 쓴다)
+var records = [];
+var summary = document.getElementById("summary");
+
+// 오늘 날짜 기록만 세어서 요약 글을 바꾼다
+function updateSummary() {
+  var today = todayString();
+  var total = 0;
+  var ok = 0;
+  var bad = 0;
+  records.forEach(function (r) {
+    if (r.date === today) {
+      total++;
+      if (r.result === "적합") { ok++; } else { bad++; }
+    }
+  });
+  summary.textContent = "오늘 점검 " + total + "건 · 적합 " + ok + "건 · 부적합 " + bad + "건";
+  // 부적합이 1건 이상이면 빨간색
+  summary.className = bad >= 1 ? "summary bad" : "summary";
+}
+updateSummary();
+
 // 표에 한 줄을 만들어 맨 위에 넣는다 (textContent만 사용)
 function addRow(rec) {
+  records.push(rec);
+  updateSummary();
   var tr = document.createElement("tr");
   if (rec.result === "부적합") {
     tr.className = "bad";

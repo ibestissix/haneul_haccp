@@ -65,6 +65,10 @@ th, td { padding: 8px; border-bottom: 1px solid #e3e5e9; text-align: left; overf
 th { background: #eef0f4; }
 .empty { margin: 8px 0 0; color: #777; font-size: 14px; }
 
+/* 오늘 점검 요약 (부적합이 있으면 빨간색) */
+.summary { margin: 0 0 10px; padding: 10px; border-radius: 6px; background: #eef0f4; font-weight: bold; }
+.summary.bad { background: #fdecea; color: #b71c1c; }
+
 /* 부적합 줄은 빨간색 */
 tr.bad td { background: #fdecea; color: #b71c1c; font-weight: bold; }
 
